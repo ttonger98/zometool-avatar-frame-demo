@@ -3,242 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f5f7">
-  <title>圣诞头像框 · ZOMETOOL 横屏交互 Demo</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd13f'/%3E%3Cpath d='m16 7 2.4 5.1 5.6.8-4.1 4 1 5.6-4.9-2.7-4.9 2.7 1-5.6-4.1-4 5.6-.8Z' fill='%23c43b3f'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./app.js"></script>
+  <meta name="theme-color" content="#ffcd34">
+  <title>圣诞头像框</title>
+  <link rel="icon" href="./assets/figma/69600.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/FZY4JW.TTF" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=d6cc7089e5">
+  <script defer src="./app.js?v=259222e0f4"></script>
 </head>
 <body>
-  <header class="prototype-bar" aria-label="原型演示控制">
-    <div class="prototype-title">
-      <strong>圣诞头像框</strong>
-    </div>
-
-    <div class="control-group" role="group" aria-label="演示账号状态">
-      <button type="button" data-mode="locked">未解锁</button>
-      <button type="button" data-mode="available">已解锁</button>
-      <button type="button" data-mode="wearing">已佩戴</button>
-    </div>
-
-    <div class="control-group" role="group" aria-label="演示页面">
-      <button type="button" data-view="home">首页</button>
-      <button type="button" data-view="edit">编辑资料</button>
-    </div>
-
-    <div class="prototype-tools">
-      <button type="button" id="simulate-approval" class="simulate-button">模拟审核通过</button>
-      <button type="button" id="reset-demo">重置</button>
-    </div>
-  </header>
-
-  <div class="portrait-hint" aria-live="polite">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="6" y="3" width="12" height="18" rx="2" transform="rotate(30 12 12)"></rect>
-      <path d="M2 9V4h5m15 11v5h-5"></path>
-    </svg>
-    <strong>请横屏体验</strong>
-    <p>旋转设备，或在电脑的横向窗口中打开这个原型。</p>
-  </div>
-
-  <main class="preview-stage">
-    <div class="app-viewport" id="app-viewport">
-      <section class="app" id="app" aria-label="ZOMETOOL App 原型">
-        <div class="app-main" id="app-main">
-          <section class="screen home-screen" id="home-screen" aria-label="首页">
-            <header class="home-header">
-              <button type="button" class="home-avatar-button" id="home-avatar-button" aria-label="打开编辑资料">
-                <span id="home-avatar-slot"></span>
-              </button>
-              <span class="home-bubble-slot" id="home-bubble-slot"></span>
-              <div class="brand-lockup" aria-label="ZOMETOOL">
-                <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
-                  <path d="m4 8 8-4 12 5-8 4Z" fill="#ef5a55"></path>
-                  <path d="m4 8 12 5v10L4 18Z" fill="#2f9df4"></path>
-                  <path d="m16 13 8-4v10l-8 4Z" fill="#ffc83e"></path>
-                  <path d="m11 2 5 4-8 4-5-2Z" fill="#4b8ff0"></path>
-                </svg>
-                <span>ZOMETOOL</span>
-              </div>
-              <nav class="home-nav" aria-label="App 导航">
-                <button type="button" class="active" data-home-nav="首页">首页</button>
-                <button type="button" data-home-nav="作品圈">作品圈</button>
-                <button type="button" data-home-nav="造型库">造型库</button>
-              </nav>
-              <button type="button" class="home-bell" aria-label="消息中心">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"></path>
-                </svg>
-              </button>
-            </header>
-
-            <div class="home-main">
-              <div class="home-greeting">
-                <h1>小小明星，今天想搭点什么？</h1>
-              </div>
-              <section class="home-hero">
-                <div class="home-hero-copy">
-                  <h2>搭一棵会发光的小树</h2>
-                  <button type="button" class="home-build-cta" data-home-action="开始搭建">
-                    开始搭建
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7M4 12h12"></path></svg>
-                  </button>
-                </div>
-                <svg class="home-hero-art" viewBox="0 0 300 170" aria-hidden="true">
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M154 151v-86M154 98 95 61m59 52 59-39m-59 26-39-43m39 29 39-47m-39-16v-9" stroke="#2f9df4" stroke-width="7"></path>
-                    <path d="m95 61-18-6m77 24 22-8m-39 20-16 7m55-18 17 8" stroke="#ef5a55" stroke-width="6"></path>
-                    <path d="M154 72 132 45m22 13 28-22" stroke="#4d9a65" stroke-width="6"></path>
-                  </g>
-                  <g>
-                    <circle cx="154" cy="151" r="12" fill="#ffca3d" stroke="#28495f" stroke-width="3"></circle>
-                    <circle cx="154" cy="98" r="10" fill="#fff" stroke="#2f9df4" stroke-width="4"></circle>
-                    <circle cx="95" cy="61" r="9" fill="#fff" stroke="#ef5a55" stroke-width="4"></circle>
-                    <circle cx="213" cy="74" r="9" fill="#fff" stroke="#2f9df4" stroke-width="4"></circle>
-                    <circle cx="132" cy="45" r="8" fill="#ffca3d" stroke="#a76816" stroke-width="3"></circle>
-                    <circle cx="182" cy="36" r="8" fill="#fff" stroke="#4d9a65" stroke-width="4"></circle>
-                    <circle cx="115" cy="78" r="7" fill="#ef5a55" stroke="#fff" stroke-width="3"></circle>
-                    <circle cx="178" cy="96" r="7" fill="#4d9a65" stroke="#fff" stroke-width="3"></circle>
-                    <circle cx="154" cy="48" r="11" fill="#fff" stroke="#ffbc24" stroke-width="4"></circle>
-                  </g>
-                  <path d="m154 33 3.6 8 8.6 1.2-6.2 6 1.5 8.5-7.5-3.9-7.5 3.9 1.5-8.5-6.2-6L150 41Z" fill="#ffc83e" stroke="#b46b0c" stroke-width="2.5"></path>
-                </svg>
-              </section>
-              <nav class="home-shortcuts" aria-label="快捷入口">
-                <button type="button" data-home-action="作品圈">
-                  <span class="shortcut-icon blue">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-                  </span>
-                  去作品圈看看
-                </button>
-                <button type="button" data-home-action="圣诞活动">
-                  <span class="shortcut-icon red">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"></path></svg>
-                  </span>
-                  搭出你的圣诞
-                </button>
-                <button type="button" data-home-action="我的作品">
-                  <span class="shortcut-icon green">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 16V3m-5 5 5-5 5 5"></path></svg>
-                  </span>
-                  发布新作品
-                </button>
-              </nav>
-            </div>
-          </section>
-
-          <section class="screen edit-screen" id="edit-screen" aria-label="编辑资料" hidden>
-            <span class="edit-deco deco-one"></span>
-            <span class="edit-deco deco-two"></span>
-            <span class="edit-deco deco-three"></span>
-            <span class="edit-deco deco-four"></span>
+  <main class="stage" id="stage">
+    <div class="viewport" id="viewport">
+      <section class="app" id="app" aria-label="ZOMETOOL">
+        <div id="app-main">
+          <section class="edit-screen screen" id="edit-screen" aria-label="编辑资料" data-node-id="85:509">
+            <img class="edit-background" src="./assets/figma/fcce6.svg" alt="" draggable="false" data-node-id="85:510">
             <header class="edit-header">
-              <button type="button" class="edit-back" id="edit-back" aria-label="返回首页">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"></path></svg>
+              <button class="back-button" id="edit-back" type="button" aria-label="返回首页" data-node-id="85:544">
+                <img src="./assets/figma/693da.svg" width="30" height="30" alt="" draggable="false">
               </button>
-              <h1>编辑资料</h1>
+              <h1 data-node-id="85:545">编辑资料</h1>
             </header>
 
-            <section class="profile-card" aria-label="个人资料">
-              <div class="profile-left">
-                <div class="profile-avatar-stack">
-                  <button type="button" class="avatar-picker" id="edit-avatar-button" aria-label="更换头像">
-                    <span id="edit-avatar-slot"></span>
-                  </button>
-                </div>
-                <button type="button" class="frame-entry" id="open-frame-dialog">
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"></circle><path d="m10 2 .9 2.2L13 5l-2.1.8L10 8l-.9-2.2L7 5l2.1-.8Z"></path></svg>
-                  更换头像框
+            <section class="profile-card" aria-label="个人资料" data-node-id="85:548">
+              <div class="profile-avatar-area">
+                <button class="avatar-button" id="edit-avatar-button" type="button" aria-label="更换头像" data-node-id="85:556">
+                  <img class="avatar-photo" src="./assets/figma/bdcd5.png" width="80" height="80" alt="" draggable="false">
+                  <span class="frame-crop profile-frame" data-equipped-frame hidden data-node-id="108:1060">
+                    <img src="./assets/figma/e2a71.png" alt="" draggable="false">
+                  </span>
+                  <img class="camera-icon" src="./assets/figma/6e0f8.svg" width="30" height="30" alt="" draggable="false" data-node-id="103:585">
                 </button>
+                <button class="frame-entry" id="open-frame-dialog" type="button" data-node-id="103:581">更换头像框</button>
               </div>
 
               <form class="profile-form" id="profile-form">
-                <label class="profile-row">
-                  <span>昵称</span>
-                  <input type="text" id="nickname" name="nickname" value="小小明星" autocomplete="nickname">
+                <label class="profile-row nickname-row" for="nickname">
+                  <span data-node-id="85:558">昵称</span>
+                  <input id="nickname" name="nickname" value="小小明星" autocomplete="nickname" maxlength="15" data-node-id="85:559">
                 </label>
-                <div class="profile-row">
-                  <span>性别</span>
-                  <div class="gender-control" role="group" aria-label="性别">
-                    <button type="button" data-gender="男孩" aria-pressed="true">男孩</button>
-                    <button type="button" data-gender="女孩" aria-pressed="false">女孩</button>
+                <div class="profile-row gender-row">
+                  <span data-node-id="85:562">性别</span>
+                  <div class="gender-options" role="group" aria-label="性别">
+                    <button type="button" data-gender="男孩" aria-pressed="false" data-node-id="85:563">男孩</button>
+                    <button type="button" data-gender="女孩" aria-pressed="false" data-node-id="85:564">女孩</button>
                   </div>
                 </div>
-                <label class="profile-row">
-                  <span>年级</span>
-                  <select id="grade" name="grade">
-                    <option>请选择</option>
-                    <option>一年级</option>
-                    <option>二年级</option>
-                    <option>三年级</option>
-                    <option>四年级</option>
-                  </select>
+                <label class="profile-row grade-row" for="grade">
+                  <span data-node-id="85:568">年级</span>
+                  <span class="grade-field">
+                    <select id="grade" name="grade" data-node-id="85:569">
+                      <option value="">请选择</option>
+                      <option value="一年级">一年级</option>
+                      <option value="二年级">二年级</option>
+                      <option value="三年级">三年级</option>
+                      <option value="四年级">四年级</option>
+                    </select>
+                    <img src="./assets/figma/be3c7.svg" alt="" draggable="false" data-node-id="85:570">
+                  </span>
                 </label>
-                <label class="profile-row">
-                  <span>手机号</span>
-                  <input type="text" id="phone" name="phone" value="123****6789" inputmode="tel">
+                <label class="profile-row phone-row" for="phone">
+                  <span data-node-id="85:573">手机号</span>
+                  <input id="phone" value="123****6789" readonly data-node-id="85:574">
                 </label>
-                <button type="submit" class="profile-save">保存</button>
+                <button class="blue-button profile-save" id="save-profile" type="submit" disabled data-node-id="85:552">
+                  <span>保存</span>
+                </button>
               </form>
             </section>
+          </section>
+
+          <section class="home-screen screen" id="home-screen" aria-label="首页" data-node-id="108:1067" hidden>
+            <img class="home-background" src="./assets/figma/b3520.png" width="812" height="375" alt="" draggable="false" data-node-id="108:1068">
+            <header class="home-header">
+              <button class="home-avatar" id="home-avatar-button" type="button" aria-label="编辑资料" data-node-id="108:1107">
+                <img class="home-avatar-photo" src="./assets/figma/1cafe.png" width="38" height="38" alt="" draggable="false" data-node-id="108:1218">
+                <span class="frame-crop home-frame" data-equipped-frame hidden data-node-id="108:1208">
+                  <img src="./assets/figma/e2a71.png" alt="" draggable="false">
+                </span>
+              </button>
+              <span class="home-nickname" data-node-id="108:1109">模型小拼搭师</span>
+              <img class="home-badge" src="./assets/figma/01bb0.png" width="57" height="15" alt="共创达人" draggable="false" data-node-id="108:1110">
+              <nav class="home-nav" aria-label="导航">
+                <div class="home-nav-item" style="--x:273px;--icon-x:1px;--icon-w:35px" data-node-id="108:1104">
+                  <img src="./assets/figma/3fd57.png" alt="" draggable="false">
+                  <span>造型库</span>
+                </div>
+                <div class="home-nav-item" style="--x:340px;--icon-x:6px;--icon-w:36px" data-node-id="108:1105">
+                  <img src="./assets/figma/1c598.png" alt="" draggable="false">
+                  <span>课程中心</span>
+                </div>
+                <div class="home-nav-item" style="--x:414px;--icon-x:12px;--icon-w:36px" data-node-id="108:1106">
+                  <img src="./assets/figma/1e1ed.png" alt="" draggable="false">
+                  <span>教材同步拼</span>
+                </div>
+                <div class="home-nav-item" style="--x:503px;--icon-x:-1px;--icon-w:38px" data-node-id="108:1103">
+                  <img src="./assets/figma/90e99.png" alt="" draggable="false">
+                  <span>作品圈</span>
+                </div>
+              </nav>
+              <img class="settings-icon" src="./assets/figma/076d6.svg" width="32" height="32" alt="设置" draggable="false" data-node-id="108:1203">
+              <img class="scan-icon" src="./assets/figma/87224.svg" width="32" height="32" alt="扫一扫" draggable="false" data-node-id="108:1199">
+            </header>
+
+            <div class="home-scroll" id="home-scroll">
+              <div class="home-content">
+                <section class="teacher-feature" data-node-id="108:1069">
+                  <h2>老师带你拼！</h2>
+                  <img src="./assets/figma/0418f.png" width="340" height="221" alt="" draggable="false" data-node-id="108:1072">
+                </section>
+                <section class="activity-feature" data-node-id="108:1111">
+                  <h2>创意打卡活动</h2>
+                  <span class="recruit-label" data-node-id="108:1113">有奖招募中<img src="./assets/figma/41a5a.svg" alt="" draggable="false" data-node-id="108:1115"></span>
+                  <div class="activity-art">
+                    <img class="activity-card-shadow" src="./assets/figma/9aaa0.svg" alt="" draggable="false" data-node-id="108:1116">
+                    <img class="activity-card-background" src="./assets/figma/41e5f.svg" alt="" draggable="false" data-node-id="108:1117">
+                    <img class="activity-dot dot-one" src="./assets/figma/47833.png" alt="" draggable="false" data-node-id="108:1148">
+                    <img class="activity-dot dot-two" src="./assets/figma/a2e9a.png" alt="" draggable="false" data-node-id="108:1149">
+                    <img class="activity-dot dot-three" src="./assets/figma/cddf9.png" alt="" draggable="false" data-node-id="108:1150">
+                    <img class="activity-work work-five" src="./assets/figma/9f02f.png" alt="" draggable="false" data-node-id="108:1151">
+                    <img class="activity-work work-three" src="./assets/figma/dd839.png" alt="" draggable="false" data-node-id="108:1152">
+                    <img class="activity-work work-two" src="./assets/figma/ff705.png" alt="" draggable="false" data-node-id="108:1153">
+                    <img class="activity-work work-one" src="./assets/figma/4846c.png" alt="" draggable="false" data-node-id="108:1154">
+                    <img class="activity-work work-four" src="./assets/figma/5e014.png" alt="" draggable="false" data-node-id="108:1155">
+                    <img class="activity-title-art" src="./assets/figma/a0306.png" width="154" height="32" alt="" draggable="false" data-node-id="108:1156">
+                    <img class="activity-small-art" src="./assets/figma/932fc.png" width="32" height="30" alt="" draggable="false" data-node-id="108:1157">
+                    <span class="activity-bottom-strip" data-node-id="108:1158"></span>
+                    <img class="activity-strip-tail" src="./assets/figma/1674c.svg" alt="" draggable="false" data-node-id="108:1159">
+                    <span class="activity-bottom-copy" data-node-id="108:1160">参与活动，创作赢彩球</span>
+                    <img class="activity-bubble bubble-one" src="./assets/figma/9d55b.png" alt="" draggable="false" data-node-id="108:1161">
+                    <img class="activity-bubble bubble-two" src="./assets/figma/9d55b.png" alt="" draggable="false" data-node-id="108:1162">
+                    <img class="activity-bubble bubble-three" src="./assets/figma/ede63.png" alt="" draggable="false" data-node-id="108:1163">
+                    <img class="activity-bubble bubble-four" src="./assets/figma/ede63.png" alt="" draggable="false" data-node-id="108:1164">
+                    <div class="activity-watch" data-node-id="108:1166">
+                      <img class="watch-outline" src="./assets/figma/a29d5.svg" alt="" draggable="false" data-node-id="108:1165">
+                      <img class="watch-background" src="./assets/figma/8a394.svg" alt="" draggable="false" data-node-id="108:1167">
+                      <span>去围观</span>
+                      <img class="watch-arrow" src="./assets/figma/54eee.svg" alt="" draggable="false" data-node-id="108:1173">
+                    </div>
+                  </div>
+                </section>
+                <section class="recommend-section" data-node-id="108:1076">
+                  <h2>官方推荐<img src="./assets/figma/aa334.svg" alt="" draggable="false"></h2>
+                  <div class="recommend-cards">
+                    <img src="./assets/figma/85475.png" width="130" height="95" alt="" draggable="false" data-node-id="108:1079">
+                    <img src="./assets/figma/e8637.png" width="130" height="95" alt="" draggable="false" data-node-id="108:1078">
+                  </div>
+                </section>
+                <section class="community-section" data-node-id="108:1081">
+                  <h2>大家在拼<img src="./assets/figma/aa334.svg" alt="" draggable="false"></h2>
+                  <div class="community-cards">
+                    <article class="community-card pink" data-node-id="108:1084">
+                      <img class="community-info-bg" src="./assets/figma/c822c.svg" alt="" draggable="false">
+                      <img class="community-avatar" src="./assets/figma/7eaa5.svg" alt="" draggable="false">
+                      <span class="community-name">小小冠军</span>
+                      <img class="community-heart" src="./assets/figma/d3c14.svg" alt="" draggable="false">
+                      <span class="community-count">23</span>
+                    </article>
+                    <article class="community-card green" data-node-id="108:1091">
+                      <img class="community-info-bg" src="./assets/figma/c822c.svg" alt="" draggable="false">
+                      <img class="community-avatar" src="./assets/figma/7eaa5.svg" alt="" draggable="false">
+                      <span class="community-name">小小冠军</span>
+                      <img class="community-heart" src="./assets/figma/d3c14.svg" alt="" draggable="false">
+                      <span class="community-count">23</span>
+                    </article>
+                  </div>
+                </section>
+              </div>
+            </div>
+            <aside class="live-widget" id="live-widget" data-node-id="108:1187">
+              <img class="live-cover" src="./assets/figma/7b6ec.png" width="80" height="80" alt="" draggable="false" data-node-id="108:1188">
+              <span class="live-label"><i></i><i></i><i></i><span>直播中</span></span>
+              <button class="live-close" id="close-live" type="button" aria-label="关闭直播入口" data-node-id="108:1194">
+                <img src="./assets/figma/63067.svg" width="14" height="14" alt="" draggable="false">
+              </button>
+            </aside>
           </section>
         </div>
 
         <div class="modal-layer" id="frame-modal" hidden>
-          <section class="frame-dialog" role="dialog" aria-modal="true" aria-labelledby="frame-dialog-title">
-            <header class="frame-dialog-head">
-              <div>
-                <h2 id="frame-dialog-title">更换头像框</h2>
-              </div>
-              <button type="button" class="dialog-close" id="close-frame-dialog" aria-label="关闭头像框选择">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg>
-              </button>
-            </header>
-            <div class="frame-dialog-body">
-              <section class="frame-preview-pane" aria-label="头像框预览">
-                <div class="frame-preview-avatar" id="frame-preview-slot"></div>
-                <div class="frame-preview-copy">
-                  <strong id="frame-preview-name">无头像框</strong>
-                </div>
-              </section>
-              <section class="frame-options-pane" aria-label="可选头像框">
-                <div class="frame-option-grid" id="frame-option-grid" role="radiogroup" aria-label="头像框样式"></div>
-                <p class="frame-empty-note" id="frame-empty-note" hidden>活动通过审核后解锁</p>
-              </section>
+          <section class="frame-dialog" role="dialog" aria-modal="true" aria-labelledby="frame-dialog-title" tabindex="-1" data-node-id="108:861">
+            <h2 id="frame-dialog-title" data-node-id="108:864">更换头像框</h2>
+            <img class="frame-divider" src="./assets/figma/66c1f.svg" alt="" draggable="false" data-node-id="108:863">
+            <div class="frame-preview" id="frame-preview">
+              <span class="preview-avatar" id="preview-avatar">
+                <img class="avatar-photo" src="./assets/figma/b6688.png" width="83" height="83" alt="" draggable="false" data-node-id="108:862">
+                <span class="frame-crop preview-frame" id="preview-frame" hidden data-node-id="108:883">
+                  <img src="./assets/figma/e2a71.png" alt="" draggable="false">
+                </span>
+              </span>
+              <p class="preview-name" id="frame-preview-name">默认头像框</p>
             </div>
-            <footer class="frame-dialog-foot">
-              <button type="button" class="frame-save" id="save-frame">保存</button>
-            </footer>
+            <div class="frame-options" role="radiogroup" aria-label="头像框" id="frame-options">
+              <button class="frame-option" type="button" role="radio" data-frame="none" aria-label="默认头像框" aria-checked="true" tabindex="0" data-node-id="108:865">
+                <img class="default-ring" src="./assets/figma/2fa99.svg" alt="" draggable="false" data-node-id="108:867">
+                <img class="option-check" src="./assets/figma/69600.svg" width="11" height="11" alt="" draggable="false">
+              </button>
+              <button class="frame-option" id="christmas-option" type="button" role="radio" data-frame="christmas" aria-label="2026圣诞造物季活动限定" aria-checked="false" tabindex="-1" data-node-id="108:866">
+                <img class="default-ring" src="./assets/figma/2fa99.svg" alt="" draggable="false" data-node-id="108:868">
+                <span class="frame-crop option-frame" data-node-id="108:878"><img src="./assets/figma/e2a71.png" alt="" draggable="false"></span>
+                <img class="option-check" src="./assets/figma/69600.svg" width="11" height="11" alt="" draggable="false" data-node-id="108:869">
+              </button>
+            </div>
+            <button class="blue-button frame-save" id="save-frame" type="button" data-node-id="108:872"><span>保存</span></button>
+          </section>
+          <button class="frame-close" id="close-frame-dialog" type="button" aria-label="关闭头像框选择" data-node-id="108:876">
+            <img src="./assets/figma/9db88.svg" width="25" height="25" alt="" draggable="false">
+          </button>
+        </div>
+
+        <div class="camera-layer" id="camera-sheet" hidden>
+          <section class="camera-sheet" role="dialog" aria-modal="true" aria-label="更换头像">
+            <div class="camera-actions">
+              <button type="button" data-camera-action="camera">拍照</button>
+              <button type="button" data-camera-action="album">从相册上传</button>
+            </div>
+            <button class="camera-cancel" id="camera-cancel" type="button">取消</button>
           </section>
         </div>
 
-        <div class="sheet-layer" id="camera-sheet" hidden>
-          <section class="camera-sheet" role="dialog" aria-modal="true" aria-labelledby="camera-sheet-title">
-            <span class="sheet-handle" aria-hidden="true"></span>
-            <div class="sheet-heading">
-              <h2 id="camera-sheet-title">更换头像</h2>
-            </div>
-            <div class="camera-options">
-              <button type="button" data-camera-action="拍照">
-                <span class="camera-option-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.5-2h5L16 7h4v13H4Z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-                </span>
-                拍照
-                <svg class="option-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
-              </button>
-              <button type="button" data-camera-action="从相册选择">
-                <span class="camera-option-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8" cy="8" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
-                </span>
-                从相册选择
-                <svg class="option-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
-              </button>
-            </div>
-            <button type="button" class="camera-cancel" id="camera-cancel">取消</button>
-          </section>
+        <div class="success-toast" id="success-toast" role="status" aria-live="polite" data-node-id="108:1062" hidden>
+          <img src="./assets/figma/309c0.svg" width="20" height="20" alt="" draggable="false" data-node-id="108:1063">
+          <span data-node-id="108:1066">保存成功!</span>
         </div>
-
-        <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
       </section>
     </div>
   </main>
