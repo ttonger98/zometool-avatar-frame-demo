@@ -72,6 +72,43 @@ button, input, select, h1, h2, p, span { font-weight: 400; }
 .profile-save:not(:disabled) { background: #2f91ff; }
 .profile-save:not(:disabled)::before { background: #379fff; }
 
+/* Personal homepage — translated from the requested Figma frame 259:23. */
+.personal-screen { overflow: hidden; background: #f5f5f6; }
+.personal-background { position: absolute; inset: 0; pointer-events: none; }
+.personal-header { position: absolute; inset: 0 0 auto; height: 50px; }
+.personal-back { position: absolute; left: 40px; top: 10px; }
+.personal-edit { position: absolute; left: 188px; top: 10px; width: 30px; height: 30px; border-radius: 50%; }
+.personal-edit > img, .personal-share { transform: rotate(90deg); }
+.personal-share { position: absolute; left: 234px; top: 10px; }
+.personal-avatar { position: absolute; left: 112px; top: 69px; width: 90px; height: 90px; border-radius: 50%; }
+.personal-avatar-outer { position: absolute; inset: 0; }
+.personal-avatar-inner { position: absolute; left: 3px; top: 3px; }
+.personal-avatar-photo { position: absolute; left: 5px; top: 5px; border-radius: 50%; }
+.personal-frame { left: -4px; top: -3px; width: 99px; height: 102px; }
+.personal-nickname { position: absolute; left: 57px; top: 178px; width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: #253b50; font-size: 18px; line-height: 21px; }
+.personal-meta { position: absolute; left: 122px; top: 209px; display: flex; align-items: center; gap: 6px; height: 17px; }
+.personal-grade { min-width: 46px; height: 17px; padding: 3px 8px; border-radius: 10px; background: rgba(255, 255, 255, .8); color: rgba(31, 41, 58, .4); font-size: 10px; line-height: 11px; white-space: nowrap; }
+.personal-gender { transform: rotate(90deg); }
+.personal-stats { position: absolute; left: 43px; top: 246px; display: grid; grid-template-columns: repeat(4, 57px); width: 228px; margin: 0; text-align: center; }
+.personal-stats > div { position: relative; display: flex; flex-direction: column; align-items: center; }
+.personal-stats > div + div::before { content: ""; position: absolute; left: -1px; top: 12px; width: 1px; height: 12px; border-radius: 1px; background: rgba(217, 217, 217, .5); }
+.personal-stats dt { order: 1; margin-top: 10px; color: rgba(31, 41, 58, .4); font-size: 12px; line-height: 14px; }
+.personal-stats dd { margin: 0; color: rgba(31, 41, 58, .8); font-size: 14px; line-height: 16px; }
+.personal-follow { position: absolute; left: 105px; top: 306px; display: flex; justify-content: center; align-items: center; gap: 6px; width: 104px; height: 34px; border-radius: 17px; background: #19a0ff; color: #fff; box-shadow: 0 3px 10px rgba(25, 160, 255, .3); font-size: 12px; line-height: 14px; }
+.personal-follow-plus { position: relative; width: 10px; height: 10px; }
+.personal-follow-plus::before, .personal-follow-plus::after { content: ""; position: absolute; border-radius: 2px; background: #fff; }
+.personal-follow-plus::before { left: 0; top: 4px; width: 10px; height: 2px; }
+.personal-follow-plus::after { left: 4px; top: 0; width: 2px; height: 10px; }
+.personal-tabs { position: absolute; left: 296px; top: 10px; display: flex; align-items: center; gap: 0; width: 210px; height: 34px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .4); }
+.personal-tab { display: flex; align-items: center; justify-content: center; flex: 1; height: 28px; border-radius: 7px; color: rgba(31, 41, 58, .6); font-size: 12px; line-height: 14px; }
+.personal-tab.is-active { background: rgba(255, 255, 255, .8); color: #19a0ff; }
+.personal-upload { position: absolute; left: 686px; top: 10px; display: flex; justify-content: center; align-items: center; gap: 4px; width: 96px; height: 34px; border-radius: 17px; background: #19a0ff; color: #fff; box-shadow: 0 3px 10px rgba(25, 160, 255, .3); font-size: 14px; line-height: 16px; }
+.personal-upload > img { transform: rotate(-90deg); }
+.personal-empty { position: absolute; left: 296px; top: 150px; width: 498px; height: 91px; text-align: center; }
+.personal-empty-icon { position: absolute; left: 231px; top: -7px; transform: rotate(90deg); }
+.personal-empty-title { position: absolute; left: 0; top: 54px; width: 100%; color: rgba(31, 41, 58, .6); font-size: 14px; line-height: 16px; }
+.personal-empty-description { position: absolute; left: 0; top: 77px; width: 100%; color: rgba(31, 41, 58, .4); font-size: 11px; line-height: 13px; }
+
 /* Avatar-frame picker — all elements follow the Figma positions and assets. */
 .modal-layer { position: absolute; z-index: 20; inset: 0; background: rgba(0, 0, 0, .57); }
 .frame-dialog { position: absolute; left: 121px; top: 35px; width: 569px; height: 305px; border-radius: 15px; background: #fff; }

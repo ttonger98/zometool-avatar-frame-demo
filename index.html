@@ -7,8 +7,8 @@
   <title>圣诞头像框</title>
   <link rel="icon" href="./assets/figma/69600.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/FZY4JW.TTF" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=d6cc7089e5">
-  <script defer src="./app.js?v=259222e0f4"></script>
+  <link rel="stylesheet" href="./styles.css?v=0755d6ae88">
+  <script defer src="./app.js?v=747ce21f32"></script>
 </head>
 <body>
   <main class="stage" id="stage">
@@ -72,10 +72,65 @@
             </section>
           </section>
 
+          <section class="personal-screen screen" id="personal-screen" aria-label="个人主页" data-node-id="259:23" hidden>
+            <img class="personal-background" src="./assets/profile/a9bb3.png" width="812" height="375" alt="" draggable="false" data-node-id="259:26">
+            <header class="personal-header">
+              <button class="personal-back back-button" id="personal-back" type="button" aria-label="返回首页" data-node-id="259:48">
+                <img src="./assets/figma/693da.svg" width="30" height="30" alt="" draggable="false">
+              </button>
+              <button class="personal-edit" id="personal-edit" type="button" aria-label="编辑资料" data-node-id="260:111">
+                <img src="./assets/profile/4651c.svg" width="30" height="30" alt="" draggable="false">
+              </button>
+              <img class="personal-share" src="./assets/profile/d87dc.svg" width="30" height="30" alt="" draggable="false" data-node-id="259:49">
+            </header>
+
+            <div class="personal-identity">
+              <button class="personal-avatar" id="personal-avatar" type="button" aria-label="点击头像编辑资料" data-node-id="259:72">
+                <img class="personal-avatar-outer" src="./assets/profile/014b2.svg" width="90" height="90" alt="" draggable="false" data-node-id="259:73">
+                <img class="personal-avatar-inner" src="./assets/profile/029e4.svg" width="84" height="84" alt="" draggable="false" data-node-id="259:74">
+                <img class="personal-avatar-photo" src="./assets/profile/00c59.png" width="80" height="80" alt="" draggable="false" data-node-id="259:75">
+                <span class="frame-crop personal-frame" data-equipped-frame hidden>
+                  <img src="./assets/figma/e2a71.png" alt="" draggable="false">
+                </span>
+              </button>
+              <h1 class="personal-nickname" id="personal-nickname" data-node-id="259:76">小小明星</h1>
+              <div class="personal-meta">
+                <span class="personal-grade" id="personal-grade" data-node-id="259:94">一年级</span>
+                <img class="personal-gender" src="./assets/profile/10587.svg" width="17" height="17" alt="" draggable="false" data-node-id="259:88">
+              </div>
+            </div>
+
+            <dl class="personal-stats" data-node-id="259:56">
+              <div><dt data-node-id="259:68">关注</dt><dd data-node-id="259:67">0</dd></div>
+              <div><dt data-node-id="259:59">粉丝</dt><dd data-node-id="259:58">2</dd></div>
+              <div><dt data-node-id="259:62">获赞</dt><dd data-node-id="259:61">23</dd></div>
+              <div><dt data-node-id="259:65">入库</dt><dd data-node-id="259:64">0</dd></div>
+            </dl>
+            <div class="personal-follow" data-node-id="259:27">
+              <span class="personal-follow-plus" aria-hidden="true"></span>
+              <span>关注</span>
+            </div>
+
+            <div class="personal-tabs" data-node-id="259:32">
+              <span class="personal-tab is-active" data-node-id="259:41">作品</span>
+              <span class="personal-tab" data-node-id="259:46">收藏</span>
+              <span class="personal-tab" data-node-id="259:43">赞过</span>
+            </div>
+            <div class="personal-upload" data-node-id="260:102">
+              <img src="./assets/profile/a723f.svg" width="12" height="12" alt="" draggable="false" data-node-id="260:105">
+              <span data-node-id="260:104">上传作品</span>
+            </div>
+            <div class="personal-empty" data-node-id="261:337">
+              <img class="personal-empty-icon" src="./assets/profile/701d4.svg" alt="" draggable="false" data-node-id="261:327">
+              <p class="personal-empty-title" data-node-id="261:325">暂无内容</p>
+              <p class="personal-empty-description" data-node-id="261:326">收藏的作品会展示在这里</p>
+            </div>
+          </section>
+
           <section class="home-screen screen" id="home-screen" aria-label="首页" data-node-id="108:1067" hidden>
             <img class="home-background" src="./assets/figma/b3520.png" width="812" height="375" alt="" draggable="false" data-node-id="108:1068">
             <header class="home-header">
-              <button class="home-avatar" id="home-avatar-button" type="button" aria-label="编辑资料" data-node-id="108:1107">
+              <button class="home-avatar" id="home-avatar-button" type="button" aria-label="个人主页" data-node-id="108:1107">
                 <img class="home-avatar-photo" src="./assets/figma/1cafe.png" width="38" height="38" alt="" draggable="false" data-node-id="108:1218">
                 <span class="frame-crop home-frame" data-equipped-frame hidden data-node-id="108:1208">
                   <img src="./assets/figma/e2a71.png" alt="" draggable="false">

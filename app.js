@@ -1,5 +1,5 @@
-/* Local interaction prototype. The six Figma states are accessible through
-   ?state=edit|locked|available|selected|saved|home without adding UI controls. */
+/* Local interaction prototype. Figma states are accessible through
+   ?state=edit|locked|available|selected|saved|home|profile without adding UI controls. */
 "use strict";
 
 const STORAGE_KEY = "zometool-avatar-frame-figma-v2";
@@ -8,6 +8,7 @@ const viewport = document.querySelector("#viewport");
 const appMain = document.querySelector("#app-main");
 const editScreen = document.querySelector("#edit-screen");
 const homeScreen = document.querySelector("#home-screen");
+const personalScreen = document.querySelector("#personal-screen");
 const frameModal = document.querySelector("#frame-modal");
 const frameDialog = frameModal.querySelector(".frame-dialog");
 const frameOptions = document.querySelector("#frame-options");
@@ -24,6 +25,7 @@ const initial = () => ({
   owned: true,
   equippedFrameId: null,
   view: "edit",
+  editReturnView: "home",
   profile: { nickname: "小小明星", grade: "", gender: "" }
 });
 
@@ -35,7 +37,8 @@ function loadState() {
     return {
       owned: saved.owned !== false,
       equippedFrameId: saved.owned !== false && saved.equippedFrameId === "christmas" ? "christmas" : null,
-      view: saved.view === "home" ? "home" : "edit",
+      view: ["home", "profile"].includes(saved.view) ? saved.view : "edit",
+      editReturnView: saved.editReturnView === "profile" ? "profile" : "home",
       profile: {
         nickname: typeof saved.profile?.nickname === "string" && saved.profile.nickname.trim() ? saved.profile.nickname : defaults.profile.nickname,
         grade: ["", "一年级", "二年级", "三年级", "四年级"].includes(saved.profile?.grade) ? saved.profile.grade : "",
@@ -66,6 +69,10 @@ function persist() {
 function render() {
   editScreen.hidden = state.view !== "edit";
   homeScreen.hidden = state.view !== "home";
+  personalScreen.hidden = state.view !== "profile";
+  document.querySelector("#edit-back").setAttribute("aria-label", state.editReturnView === "profile" ? "返回个人主页" : "返回首页");
+  document.querySelector("#personal-nickname").textContent = state.profile.nickname;
+  document.querySelector("#personal-grade").textContent = state.profile.grade || "一年级";
   const wearing = state.owned && state.equippedFrameId === "christmas";
   document.querySelectorAll("[data-equipped-frame]").forEach((element) => { element.hidden = !wearing; });
   document.querySelector("#edit-avatar-button").classList.toggle("is-wearing", wearing);
@@ -86,6 +93,7 @@ function updateProfileSave() {
 function navigate(view) {
   closeOverlay(false);
   hideSuccess();
+  if (view === "edit") state.editReturnView = state.view === "profile" ? "profile" : "home";
   state.view = view;
   persist();
   render();
@@ -179,8 +187,11 @@ function fitApp() {
     : `scale(${scale})`;
 }
 
-document.querySelector("#edit-back").addEventListener("click", () => navigate("home"));
-document.querySelector("#home-avatar-button").addEventListener("click", () => navigate("edit"));
+document.querySelector("#edit-back").addEventListener("click", () => navigate(state.editReturnView));
+document.querySelector("#home-avatar-button").addEventListener("click", () => navigate("profile"));
+document.querySelector("#personal-back").addEventListener("click", () => navigate("home"));
+document.querySelector("#personal-avatar").addEventListener("click", () => navigate("edit"));
+document.querySelector("#personal-edit").addEventListener("click", () => navigate("edit"));
 document.querySelector("#open-frame-dialog").addEventListener("click", openFrameDialog);
 document.querySelector("#close-frame-dialog").addEventListener("click", () => closeOverlay());
 document.querySelector("#save-frame").addEventListener("click", saveFrame);
@@ -259,11 +270,11 @@ document.querySelector("#close-live").addEventListener("click", () => {
 });
 
 const requestedState = new URLSearchParams(location.search).get("state");
-if (["edit", "locked", "available", "selected", "saved", "home"].includes(requestedState)) {
+if (["edit", "locked", "available", "selected", "saved", "home", "profile"].includes(requestedState)) {
   state = initial();
   state.owned = requestedState !== "locked";
   state.equippedFrameId = ["saved", "home"].includes(requestedState) ? "christmas" : null;
-  state.view = requestedState === "home" ? "home" : "edit";
+  state.view = ["home", "profile"].includes(requestedState) ? requestedState : "edit";
   draftProfile = { ...state.profile };
 }
 render();
